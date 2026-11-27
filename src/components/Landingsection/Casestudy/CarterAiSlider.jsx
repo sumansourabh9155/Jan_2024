@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
+import { Play, Pause } from "lucide-react";
 
 /**
  * Carter AI — agentic campaign-assistant flow.
@@ -79,10 +79,10 @@ const CarterAiSlider = () => {
       onMouseEnter={() => setPlaying(false)}
       onMouseLeave={() => setPlaying(!prefersReduced)}
       onFocus={() => setPlaying(false)}
-      className="relative rounded-sm border border-line bg-surface-2 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/50"
+      className="relative w-full overflow-hidden rounded-[4px] border border-v3-border bg-v3-sunk focus:outline-none focus-visible:ring-2 focus-visible:ring-v3-redline"
     >
       {/* Stage — full frame visible, never cropped */}
-      <div className="relative bg-surface-3 flex items-center justify-center aspect-[1440/860]">
+      <div className="relative flex aspect-[1440/860] items-center justify-center bg-v3-sunk">
         {slides.map((s, i) => (
           <img
             key={i}
@@ -97,23 +97,23 @@ const CarterAiSlider = () => {
       </div>
 
       {/* Control bar */}
-      <div className="flex items-center gap-3 px-4 py-3 border-t border-line bg-surface-3/70">
+      <div className="flex items-center gap-[10px] border-t border-v3-border bg-v3-paper px-[14px] py-[10px]">
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
           aria-label={playing ? "Pause autoplay" : "Play autoplay"}
-          className="w-8 h-8 rounded-full border border-line bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] flex items-center justify-center hover:border-line-strong hover:bg-surface-2 transition-colors shrink-0"
+          className="shrink-0 flex size-[36px] items-center justify-center border border-v3-border bg-v3-paper text-v3-text transition-colors hover:border-v3-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-v3-redline"
         >
           {playing ? <Pause size={14} /> : <Play size={14} />}
         </button>
 
         {/* Caption + counter */}
         <div className="flex-1 min-w-0">
-          <p className="text-sm text-ink truncate">
+          <p className="truncate font-grotesk text-[14px] text-v3-text">
             {active.caption || "Guided campaign setup"}
           </p>
         </div>
-        <span className="text-[11px] tracking-[0.12em] text-ink-faint shrink-0 tabular">
+        <span className="shrink-0 font-mono text-[12px] tabular-nums text-v3-text-2">
           {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
         </span>
 
@@ -122,24 +122,24 @@ const CarterAiSlider = () => {
             type="button"
             onClick={prev}
             aria-label="Previous screen"
-            className="w-8 h-8 rounded-full border border-line bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] flex items-center justify-center hover:border-line-strong hover:bg-surface-2 transition-colors"
+            className="flex size-[36px] items-center justify-center border border-v3-border bg-v3-paper text-v3-text transition-colors hover:border-v3-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-v3-redline font-grotesk text-[18px] leading-none"
           >
-            <ChevronLeft size={16} />
+            <span aria-hidden="true">←</span>
           </button>
           <button
             type="button"
             onClick={next}
             aria-label="Next screen"
-            className="w-8 h-8 rounded-full border border-line bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] flex items-center justify-center hover:border-line-strong hover:bg-surface-2 transition-colors"
+            className="flex size-[36px] items-center justify-center border border-v3-border bg-v3-paper text-v3-text transition-colors hover:border-v3-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-v3-redline font-grotesk text-[18px] leading-none"
           >
-            <ChevronRight size={16} />
+            <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
 
       {/* Progress dots — the visual stays small, but each button carries vertical
           padding so the touch target clears the 24px minimum on mobile. */}
-      <div className="flex flex-wrap gap-0.5 px-4 pb-2 pt-0 justify-center">
+      <div className="flex flex-wrap justify-center gap-0.5 bg-v3-paper px-[14px] pb-[6px]">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -147,10 +147,10 @@ const CarterAiSlider = () => {
             onClick={() => go(i)}
             aria-label={`Go to screen ${i + 1}`}
             aria-current={i === index}
-            className="group/dot flex items-center justify-center py-3 px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/50 rounded"
+            className="group/dot flex items-center justify-center py-3 px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-v3-redline rounded"
           >
             <span
-              className={`block h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-ink" : "w-1.5 bg-line-strong group-hover/dot:bg-ink-faint"}`}
+              className={`block h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-v3-text" : "w-1.5 bg-v3-border group-hover/dot:bg-v3-text-3"}`}
             />
           </button>
         ))}

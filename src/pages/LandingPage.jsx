@@ -1,7 +1,11 @@
 import "../App.css";
+import DecisionLog from "../components/Landingsection/DecisionLog";
+import DesignShowcase from "../components/Landingsection/DesignShowcase";
 import HeroSection from "../components/Landingsection/HeroSection";
+import HowIWork from "../components/Landingsection/HowIWork";
 import Navbar from "../components/Navbar";
 import SeoHead from "../components/SeoHead";
+import { Container } from "../components/Landingsection/pmUi";
 
 // These were code-split, so the initial payload was Navbar + Hero and each
 // section streamed in on scroll.
@@ -16,21 +20,16 @@ import SeoHead from "../components/SeoHead";
 // the page arrives complete, with no request waterfall behind it — so this is
 // very likely faster in practice as well as readable without JavaScript.
 import Projects from "../components/Landingsection/Projects";
-import DesignShowcase from "../components/Landingsection/DesignShowcase";
-import Testimonial from "../components/Landingsection/Testimonial";
 import Speaking from "../components/Landingsection/Speaking";
-import Faq from "../components/Landingsection/Faq";
 import Footer from "../components/Footer";
 
 const LandingPage = () => {
   return (
-    // `font-ui` scopes the editorial pairing to this page. Inner pages keep
-    // IBM Plex until the rest of the site is brought across.
-    <div className="font-ui">
+    <div className="bg-v3-paper font-grotesk text-v3-text">
       <SeoHead
-        title="Suman Sourabh | Product Designer — AI-Native UX, Design Systems, 0-to-1"
-        description="Product Designer with a CS/ML background. I bring AI-native UX, design systems, and end-to-end product design—research to shipped UI—to early-to-mid-stage SaaS teams."
-        canonicalUrl="https://www.sumansourabh.com/"
+        title="Suman Sourabh | Product Manager — B2B SaaS & AI"
+        description="Product Manager with a design and CS/ML background. I decide what\u2019s worth building \u2014 and I can design it, too. 2.5 years making product calls at Shyftlabs."
+        canonicalUrl="/"
       />
 
       {/* Lets a keyboard or screen-reader user jump the header, which is
@@ -52,22 +51,21 @@ const LandingPage = () => {
       {/* One <main> per page, so the boundary between chrome and content is
           explicit. There was none — and the hero was a second role="banner"
           alongside the header's implicit one, which is invalid. */}
-      <main id="main" className="relative bg-surface">
-        <HeroSection />
+      <main id="main" className="bg-v3-paper font-grotesk text-v3-text">
+        <Container>
+          <HeroSection />
+          <Projects />
+          <HowIWork />
+          <DesignShowcase />
+        </Container>
 
-        {/* The work leads, and takes the most room. */}
-        <Projects />
-        <DesignShowcase />
+        {/* Full-bleed: the inverse band runs edge to edge and carries its own
+            1240 column, so it can't sit inside the page container. */}
+        <DecisionLog />
 
-        {/* Then the person. */}
-        <Testimonial />
-
-        {/* FAQ before the talks. The FAQ answers what a recruiter came to find
-            out — remote or on-site, notice period, what he actually owned.
-            Speaking is good signal but nobody is hired for it, so it stops
-            standing between the testimonial and the questions. */}
-        <Faq />
-        <Speaking />
+        <Container>
+          <Speaking />
+        </Container>
       </main>
 
       <Footer />

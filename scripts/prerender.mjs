@@ -205,6 +205,11 @@ async function main() {
   const { pageRoutes } = await vite.ssrLoadModule("/src/routes.jsx");
   const { default: AppShell } = await vite.ssrLoadModule("/src/AppShell.jsx");
   const { takeHead } = await vite.ssrLoadModule("/src/seo/headCollector.js");
+  // Loaded here rather than beside the sitemap below, because the Vite server
+  // is closed by then. Taking the domain from the app's own module keeps the
+  // sitemap, the canonical tags and the JSON-LD from ever disagreeing about
+  // which host this build is.
+  const { SITE_URL: SITE, SITE_NOINDEX } = await vite.ssrLoadModule("/src/seo/site.js");
 
   const targets = pageRoutes.filter((r) => r.prerender);
   const results = [];
@@ -260,7 +265,6 @@ async function main() {
   // Sitemap, from the same route list that was just rendered. Previously a
   // hand-maintained file in public/, which had drifted: /simfluent and
   // /GoDiverse were both live and both missing from it.
-  const SITE = "https://www.sumansourabh.com";
   const today = new Date().toISOString().slice(0, 10);
   const sitemap =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -279,6 +283,42 @@ async function main() {
       .join("\n") +
     "\n</urlset>\n";
   await fs.writeFile(path.join(DIST, "sitemap.xml"), sitemap, "utf8");
+
+  // robots.txt is generated for the same reason the sitemap is: it names an
+  // absolute URL, and this build does not know its own domain until now. The
+  // old hand-written public/robots.txt pointed every deployment at the apex
+  // domain's sitemap.
+  //
+  // On a noindex deployment it becomes a blanket Disallow and names no
+  // sitemap at all. The per-page robots meta already says noindex, but a
+  // crawler has to fetch a page to read a meta tag — this stops the crawl at
+  // the door, and makes the intent legible to anyone who looks.
+  const crawlers = [
+    "*",
+    "Googlebot",
+    "Bingbot",
+    "GPTBot",
+    "Google-Extended",
+    "ChatGPT-User",
+    "anthropic-ai",
+  ];
+  const robots = SITE_NOINDEX
+    ? [
+        "# Secondary deployment — intentionally kept out of search.",
+        "# The canonical copy of this content lives on the primary domain.",
+        "",
+        "User-agent: *",
+        "Disallow: /",
+        "",
+      ].join("\n")
+    : [
+        "# Allow all crawlers full access to the pre-rendered site.",
+        "",
+        ...crawlers.flatMap((ua) => [`User-agent: ${ua}`, "Allow: /", ""]),
+        `Sitemap: ${SITE}/sitemap.xml`,
+        "",
+      ].join("\n");
+  await fs.writeFile(path.join(DIST, "robots.txt"), robots, "utf8");
 
   // The SPA fallback shell: the untouched template, empty #root and all.
   //

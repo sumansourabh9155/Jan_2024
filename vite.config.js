@@ -1,8 +1,25 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 
+// The product portfolio and the design portfolio are the same source on two
+// hosts, so the domain is deployment configuration, not a constant. See
+// src/seo/site.js for what goes wrong when it isn't.
+const DEFAULT_SITE_URL = 'https://www.sumansourabh.com'
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // Guarantee the two variables have values before Vite resolves them.
+  //
+  // index.html interpolates %VITE_SITE_URL%, and Vite leaves an unset
+  // placeholder in the output verbatim — a build without the variable would
+  // ship `<meta property="og:url" content="%VITE_SITE_URL%/">`. Filling the
+  // gap here cannot override a deployment: real environment variables
+  // outrank .env files in Vite, and Vercel sets real ones.
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  process.env.VITE_SITE_URL = (env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
+  process.env.VITE_NOINDEX = env.VITE_NOINDEX || 'false'
+
+  return {
   plugins: [
     // Images in src/assets are pre-optimized (resized to a 2000px cap +
     // compressed via scripts/optimize-images), so no build-time image plugin
@@ -32,4 +49,5 @@ export default defineConfig({
       },
     },
   },
+  }
 })

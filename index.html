@@ -19,25 +19,28 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#FFFFFF" />
 
-  <!-- Social. These are defaults; each route overwrites them at runtime. -->
+  <!-- Social. These are defaults; each route overwrites them at runtime.
+       The absolute URLs come from VITE_SITE_URL at build time, because this
+       same template ships to two hosts — see src/seo/site.js. -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Suman Sourabh — Product Designer | AI-Native UX & Design Systems" />
+  <meta property="og:title" content="Suman Sourabh — Product Manager | B2B SaaS &amp; AI" />
   <meta property="og:description"
-    content="Product Designer with a CS/ML background. End-to-end design of 0-to-1 AI products across AdTech and veterinary healthcare — research, interaction design, design systems, and shipping the UI in React." />
-  <meta property="og:image" content="https://www.sumansourabh.com/og-image.png" />
-  <meta property="og:url" content="https://www.sumansourabh.com/" />
+    content="Product Manager with a design and CS/ML background. Decision memos from B2B SaaS, agentic AI and a healthcare CMS: the call made, what was rejected, and the measured outcome." />
+  <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+  <meta property="og:url" content="%VITE_SITE_URL%/" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:site_name" content="Suman Sourabh — Product Designer" />
+  <meta property="og:site_name" content="Suman Sourabh — Product Manager" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.sumansourabh.com/og-image.png" />
+  <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Instrument Serif + Inter are the landing page's editorial pairing.
-       Archivo is still used by the Carter deck's SVG labels, and IBM Plex Sans
-       remains the body face everywhere outside the landing page. -->
+  <!-- Schibsted Grotesk + IBM Plex Mono are the pairing for the rebuild.
+       Only the weights the design actually uses (400/500/600 Grotesk, 500
+       Mono) — the full families would add ~200 KB of faces nothing renders.
+       The older families stay: /simfluent and /GoDiverse still use them. -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet" />
 </head>
 

@@ -20,6 +20,32 @@ export default {
       fontFamily: {
         display: ['"Instrument Serif"', 'Georgia', 'serif'],
         ui: ['Inter', 'system-ui', 'sans-serif'],
+
+        // The rebuild's two faces, from the Figma variables. `grotesk`
+        // carries everything structural; `mono` is the tracked-out label.
+        grotesk: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+      },
+
+      /**
+       * Type scale, named as in Figma.
+       *
+       * Figma reports letterSpacing on these styles as a PERCENTAGE of the
+       * font size, not px: Display reads "-3.5" in the variables but renders
+       * at -2.52px (3.5% of 72). Each value below is the computed px,
+       * cross-checked against what Figma emits (Metric -1.54px, Label 0.48px).
+       */
+      fontSize: {
+        'v3-display': ['72px', { lineHeight: '1.02', letterSpacing: '-2.52px', fontWeight: '500' }],
+        'v3-h1': ['56px', { lineHeight: '1.04', letterSpacing: '-1.68px', fontWeight: '500' }],
+        'v3-h2': ['42px', { lineHeight: '1.08', letterSpacing: '-1.05px', fontWeight: '500' }],
+        'v3-h3': ['24px', { lineHeight: '1.25', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'v3-h4': ['18px', { lineHeight: '1.35', letterSpacing: '0', fontWeight: '600' }],
+        'v3-metric': ['44px', { lineHeight: '1', letterSpacing: '-1.54px', fontWeight: '500' }],
+        'v3-body-l': ['19px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '400' }],
+        'v3-body': ['15px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '400' }],
+        'v3-body-s': ['14px', { lineHeight: '1.5', letterSpacing: '0', fontWeight: '400' }],
+        'v3-label': ['12px', { lineHeight: '1.4', letterSpacing: '0.48px', fontWeight: '500' }],
       },
       /**
        * Light-theme semantic palette.
@@ -63,6 +89,28 @@ export default {
         // theme uses accent-ink (~5.5:1 on white, passes AA).
         accent: '#D6F928',
         'accent-ink': '#5E7000',
+
+        // Rebuild palette, copied verbatim from the Figma variables and
+        // keeping Figma's names so any value traces back without a lookup.
+        // Namespaced so the pages that keep the old design are untouched.
+        'v3-text': '#0e0e10',
+        'v3-text-2': '#56575c',
+        'v3-text-3': '#6e6f74',
+        'v3-paper': '#ffffff',
+        'v3-sunk': '#f4f4f1',
+        'v3-inverse': '#0e0e10',
+        'v3-on-inverse': '#ededea',
+        'v3-on-inverse-muted': '#a3a3a9',
+        'v3-border': '#e4e4e0',
+        'v3-border-strong': '#0e0e10',
+        'v3-border-inverse': '#2a2a2e',
+
+        // The one accent. `redline` is the pure fill; `redline-text` the
+        // darkened cut for type on paper (#ff4d00 is only ~2.6:1 on white);
+        // `redline-on-dark` the lifted cut for the inverse band.
+        'v3-redline': '#ff4d00',
+        'v3-redline-text': '#d63f00',
+        'v3-redline-on-dark': '#ff6a2b',
       },
       animation: {
         'infinite-scroll': 'infinite-scroll 35s linear infinite',

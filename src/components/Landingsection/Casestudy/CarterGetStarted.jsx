@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
 
 /**
  * Carter — the Get Started flow a new advertiser walks through.
  *
- * Same chrome as CarterAiSlider (container, control bar, counter, dots) so the
- * two carousels on this page read as one component. The stage differs on
- * purpose: CarterAiSlider cross-fades inside a fixed 1440:860 frame, which
- * would letterbox a long scrolling screen down to a sliver. Here the stage is a
- * fixed-height strip that scrolls sideways, so every frame renders at the same
- * height and keeps its own width — a tall screen is simply narrow.
+ * Figma node 17:1022, "Context carousel · Get Started": a mono label and a
+ * 42px claim on the left, the counter and two square arrows on the right, then
+ * a strip of screens that runs off the page edge.
+ *
+ * The stage is a fixed-height strip that scrolls sideways, so every frame
+ * renders at the same height and keeps its own width — a tall screen is simply
+ * narrow. Cross-fading inside a fixed 16:9 frame would letterboard a long
+ * scrolling screen down to a sliver.
  *
  * Drop images into src/assets/carter-getstarted/ named 1, 2, 2.1 … and they
  * appear in order; see that folder's README.
@@ -40,7 +41,7 @@ function compareSteps(a, b) {
         const y = B[i] ?? -1;
         if (x !== y) return x - y;
     }
-    return a.localeCompare(b);
+    return 0;
 }
 
 function stepLabel(path) {
@@ -48,8 +49,6 @@ function stepLabel(path) {
     return parts.length ? parts.join(".") : null;
 }
 
-// Anything after the number becomes the caption: "2.1-connect-network" reads as
-// "Connect network". Bare numeric names simply have no caption.
 function captionFromPath(path) {
     const file = path.split("/").pop().replace(/\.[^.]+$/, "");
     const label = file
@@ -57,6 +56,23 @@ function captionFromPath(path) {
         .replace(/[-_]+/g, " ")
         .trim();
     return label ? label.charAt(0).toUpperCase() + label.slice(1) : null;
+}
+
+/* The 44×44 squares the design draws, not circles with chevron glyphs — the
+   arrow is set in the page's own type, so it matches the "→" used in the
+   memo's links. */
+function Arrow({ dir, onClick, disabled, label }) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            disabled={disabled}
+            aria-label={label}
+            className="flex size-[44px] items-center justify-center border border-v3-border font-grotesk text-[22px] leading-none text-v3-text transition-colors enabled:hover:border-v3-border-strong disabled:opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-v3-redline"
+        >
+            <span aria-hidden="true">{dir === "prev" ? "←" : "→"}</span>
+        </button>
+    );
 }
 
 const CarterGetStarted = () => {
@@ -149,44 +165,49 @@ const CarterGetStarted = () => {
         });
     }, [count]);
 
-    if (count === 0) {
-        return (
-            <div className="mb-20">
-                <Header />
-                <div className="h-[520px] rounded-sm border border-dashed border-line bg-surface-3/60 flex flex-col items-center justify-center gap-3 text-center px-6">
-                    <ImageIcon size={26} className="text-ink-ghost" />
-                    <p className="text-ink-muted text-sm font-medium">
-                        Get Started screens go here
-                    </p>
-                    <p className="text-ink-ghost text-xs max-w-sm leading-relaxed">
-                        Add images to{" "}
-                        <code className="text-ink-muted">src/assets/carter-getstarted/</code> as{" "}
-                        <code className="text-ink-muted">1.webp</code>,{" "}
-                        <code className="text-ink-muted">2.1.webp</code> … and they appear here
-                        in order.
-                    </p>
-                </div>
-            </div>
-        );
-    }
+    if (count === 0) return null;
 
     return (
-        <div className="mb-20">
-            <Header />
+        <section aria-labelledby="carter-getstarted-heading" className="pt-[48px] lg:pt-[72px]">
+            <div className="mx-auto w-full max-w-[1240px] px-[20px] md:px-[32px] lg:px-0">
+                <div className="flex flex-col items-start justify-between gap-[20px] lg:flex-row lg:items-end">
+                    <div className="flex max-w-[760px] flex-col gap-[10px]">
+                        <p className="font-mono text-v3-label uppercase text-v3-text-2">
+                            The product, first
+                        </p>
+                        <h2
+                            id="carter-getstarted-heading"
+                            className="font-grotesk text-[30px] font-medium leading-[1.08] tracking-[-0.75px] text-v3-text sm:text-v3-h2"
+                        >
+                            What a new advertiser sees on the way to a first live campaign.
+                        </h2>
+                    </div>
 
-            <div className="relative rounded-sm border border-line bg-surface-2 overflow-hidden">
-                {/* Stage — fixed height, scrolls sideways. Nothing is cropped. */}
+                    <div className="flex shrink-0 items-center gap-[8px]">
+                        <span className="mr-[8px] font-mono text-[12px] tabular-nums text-v3-text-2">
+                            {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+                        </span>
+                        <Arrow dir="prev" onClick={() => go(index - 1)} disabled={atStart} label="Previous screen" />
+                        <Arrow dir="next" onClick={() => go(index + 1)} disabled={atEnd} label="Next screen" />
+                    </div>
+                </div>
+            </div>
+
+            {/* The track starts on the page column and runs off the right edge,
+                exactly as drawn — the strip reads as continuing rather than
+                ending at a border. */}
+            <div className="mt-[20px] pl-[20px] md:pl-[32px] lg:pl-[max(0px,calc((100vw-1240px)/2))]">
                 <div
                     ref={trackRef}
                     role="group"
                     aria-label="Carter Get Started flow — scroll sideways to see each screen"
                     tabIndex={0}
-                    className="carter-gs-track flex gap-4 overflow-x-auto overflow-y-hidden p-4 snap-x snap-mandatory focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/50 focus-visible:ring-inset"
+                    className="carter-gs-track flex snap-x snap-mandatory gap-[16px] overflow-x-auto overflow-y-hidden pb-[16px] pr-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-v3-redline focus-visible:ring-inset"
                 >
                     {slides.map((s, i) => (
                         <div
                             key={s.src}
-                            className="snap-start shrink-0 h-[clamp(300px,50vh,540px)] rounded-lg overflow-hidden border border-line bg-surface-3/70"
+                            className="h-[clamp(280px,46vh,410px)] shrink-0 snap-start overflow-hidden rounded-[4px] border border-v3-border bg-v3-sunk"
                         >
                             <img
                                 src={s.src}
@@ -198,7 +219,7 @@ const CarterGetStarted = () => {
                                 // Every frame loads up front, deliberately. Frames are
                                 // sized by their image, so a late-loading one shifts
                                 // everything to its right — which breaks an in-flight
-                                // scroll and sends the arrows and dots to the wrong
+                                // scroll and sends the arrows and counter to the wrong
                                 // slide. The whole optimized set is ~1.5MB, so the
                                 // stable layout is worth more than the deferral.
                                 loading="eager"
@@ -209,95 +230,27 @@ const CarterGetStarted = () => {
                         </div>
                     ))}
                 </div>
-
-                {/* Edge fades — hint that the strip continues sideways. */}
-                <div
-                    className={`pointer-events-none absolute left-0 top-0 bottom-[86px] w-10 bg-gradient-to-r from-surface-2 to-transparent transition-opacity duration-300 ${atStart ? "opacity-0" : "opacity-100"}`}
-                />
-                <div
-                    className={`pointer-events-none absolute right-0 top-0 bottom-[86px] w-10 bg-gradient-to-l from-surface-2 to-transparent transition-opacity duration-300 ${atEnd ? "opacity-0" : "opacity-100"}`}
-                />
-
-                {/* Control bar — matches CarterAiSlider */}
-                <div className="flex items-center gap-3 px-4 py-3 border-t border-line bg-surface-3/70">
-                    <div className="flex-1 min-w-0">
-                        <p className="text-sm text-ink truncate">
-                            {active.caption ||
-                                (active.step ? `Step ${active.step}` : "Get Started flow")}
-                        </p>
-                    </div>
-                    <span className="text-[11px] text-ink-faint tabular shrink-0 tabular-nums">
-                        {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-                    </span>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                        <button
-                            type="button"
-                            onClick={() => go(index - 1)}
-                            disabled={atStart}
-                            aria-label="Previous screen"
-                            className="w-8 h-8 rounded-full border border-line bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] flex items-center justify-center transition-colors enabled:hover:border-line-strong enabled:hover:bg-surface-2 disabled:opacity-30"
-                        >
-                            <ChevronLeft size={16} />
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => go(index + 1)}
-                            disabled={atEnd}
-                            aria-label="Next screen"
-                            className="w-8 h-8 rounded-full border border-line bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] flex items-center justify-center transition-colors enabled:hover:border-line-strong enabled:hover:bg-surface-2 disabled:opacity-30"
-                        >
-                            <ChevronRight size={16} />
-                        </button>
-                    </div>
-                </div>
-
-                {/* Progress dots — small visual, 24px+ touch target via padding. */}
-                <div className="flex flex-wrap gap-0.5 px-4 pb-2 pt-0 justify-center bg-surface-3/70">
-                    {slides.map((s, i) => (
-                        <button
-                            key={s.src}
-                            type="button"
-                            onClick={() => go(i)}
-                            aria-label={`Go to step ${s.step || i + 1}`}
-                            aria-current={i === index}
-                            className="group/dot flex items-center justify-center py-3 px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/50 rounded"
-                        >
-                            <span
-                                className={`block h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-ink" : "w-1.5 bg-line-strong group-hover/dot:bg-ink-faint"}`}
-                            />
-                        </button>
-                    ))}
-                </div>
-
-                <style>{`
-                    .carter-gs-track { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.20) transparent; }
-                    .carter-gs-track::-webkit-scrollbar { height: 8px; }
-                    .carter-gs-track::-webkit-scrollbar-track { background: transparent; }
-                    .carter-gs-track::-webkit-scrollbar-thumb {
-                        background-color: rgba(0,0,0,0.20);
-                        border-radius: 999px;
-                    }
-                    .carter-gs-track::-webkit-scrollbar-thumb:hover { background-color: rgba(214,249,40,0.4); }
-                `}</style>
             </div>
-        </div>
+
+            <div className="mx-auto w-full max-w-[1240px] px-[20px] md:px-[32px] lg:px-0">
+                <p className="font-mono text-[12px] leading-[1.5] text-v3-text-2">
+                    {active.step ? `Step ${active.step}. ` : ""}
+                    {count} screens in the full flow; the strip scrolls sideways through all of them.
+                </p>
+            </div>
+
+            <style>{`
+                .carter-gs-track { scrollbar-width: thin; scrollbar-color: rgba(14,14,16,0.2) transparent; }
+                .carter-gs-track::-webkit-scrollbar { height: 8px; }
+                .carter-gs-track::-webkit-scrollbar-track { background: transparent; }
+                .carter-gs-track::-webkit-scrollbar-thumb {
+                    background-color: rgba(14,14,16,0.2);
+                    border-radius: 999px;
+                }
+                .carter-gs-track::-webkit-scrollbar-thumb:hover { background-color: rgba(255,77,0,0.45); }
+            `}</style>
+        </section>
     );
 };
-
-const Header = () => (
-    <div className="max-w-2xl mb-5">
-        <p className="text-[11px] text-ink-faint tracking-[0.18em] uppercase mb-3">
-            The Get Started flow
-        </p>
-        <h3 className="font-ui text-2xl md:text-3xl font-medium text-ink leading-snug mb-3">
-            What a new advertiser sees first.
-        </h3>
-        <p className="text-ink-muted text-sm leading-relaxed">
-            Before the decisions below make sense, here is the product itself &mdash; the
-            onboarding a new advertiser walks through on their way to a first live campaign.
-        </p>
-    </div>
-);
 
 export default CarterGetStarted;

@@ -30,7 +30,7 @@ const Simfluent = () => {
                 title="Simfluent: AI-Native Recruitment & Resource-Ops Platform — Product Design Case Study"
                 description="Designing Simfluent (in progress) — a recruitment platform built around the real bottleneck: waiting. Email becomes a structured pipeline, SLAs surface stalled candidates, and Mavik, the AI layer, drafts jobs and scores résumés without ever deciding."
                 keywords="product design case study, HR tech, ATS design, recruitment platform, AI-native UX, human in the loop, applicant tracking, design systems, B2B SaaS"
-                canonicalUrl="https://www.sumansourabh.com/simfluent"
+                canonicalUrl="/simfluent"
             />
             <Navbar />
             <main id="main">

@@ -1,17 +1,18 @@
 import { HelmetProvider } from "react-helmet-async";
 
 import useSeo from "./useSeo";
-
-const SITE_URL = "https://www.sumansourabh.com";
+import { SITE_NOINDEX, SITE_URL, absoluteUrl } from "../seo/site";
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Suman Sourabh",
   url: SITE_URL,
-  jobTitle: "Product Designer",
+  // Schema should only ever assert what the pages themselves say, and this
+  // build's pages say Product Manager.
+  jobTitle: "Product Manager",
   description:
-    "Product Designer with a CS/ML background — designing 0-to-1 AI products end-to-end across AdTech and veterinary healthcare, building design systems, and shipping the UI in React.",
+    "Product Manager with a design and CS/ML background — B2B SaaS and AI, from activation and workflow problems to agentic product decisions, close to design and engineering.",
   sameAs: [
     "https://www.linkedin.com/in/sumansourabh9155/",
     "https://github.com/sumansourabh9155",
@@ -29,15 +30,16 @@ const personSchema = {
     name: "Lovely Professional University",
   },
   knowsAbout: [
-    "Product Design",
-    "UX Design",
-    "Interaction Design",
-    "Design Systems",
+    "Product Management",
+    "Product Strategy",
+    "Prioritisation",
     "User Research",
-    "Usability Testing",
-    "AI-Native Design",
+    "Funnel Analysis",
+    "B2B SaaS",
+    "Agentic AI",
+    "Design Systems",
     "Accessibility",
-    "Figma",
+    "SQL",
     "React",
   ],
 };
@@ -45,19 +47,19 @@ const personSchema = {
 const caseStudiesItemList = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Product Design Case Studies",
+  name: "Product Decision Memos",
   description:
-    "Product design case studies covering the user problem, the design decisions made, and the measured outcomes.",
+    "Case studies written as decision memos: the problem, the call that was made, what was rejected, and the measured outcome.",
   itemListElement: [
     {
       "@type": "ListItem",
       position: 1,
       item: {
         "@type": "CreativeWork",
-        name: "Carter — Ad Platform Redesign & 0-to-1 DSP Launch",
-        url: `${SITE_URL}/carter`,
+        name: "Carter — Fix Activation Before Shipping Features",
+        url: absoluteUrl("/carter"),
         description:
-          "Fixing a broken activation funnel on a B2B retail media platform, then launching a 0-to-1 demand-side platform.",
+          "Making the case to pause the roadmap and fix a leaking activation funnel on a retail-media DSP, then expanding across 12 networks and adding an agentic campaign assistant.",
         about: "AdTech / Retail Media",
       },
     },
@@ -66,11 +68,11 @@ const caseStudiesItemList = {
       position: 2,
       item: {
         "@type": "CreativeWork",
-        name: "Poppins — Conversational Finance App for iOS",
-        url: `${SITE_URL}/poppins`,
+        name: "Atlas — Six Templates, Not 130 Custom Sites",
+        url: absoluteUrl("/atlas"),
         description:
-          "Designing an iOS conversational finance assistant around one explainable Safe to Spend figure and a two-voice system — and the decision to stop at v1 scope.",
-        about: "iOS / Consumer Fintech",
+          "Standardising a 130-clinic veterinary network onto six archetypes and a relational content model, then shipping a no-code builder.",
+        about: "Veterinary healthcare / Enterprise CMS",
       },
     },
     {
@@ -78,26 +80,32 @@ const caseStudiesItemList = {
       position: 3,
       item: {
         "@type": "CreativeWork",
-        name: "Atlas — CMS Architecture & 0-to-1 Site Builder",
-        url: `${SITE_URL}/atlas`,
+        name: "Poppins — Deciding Not to Build",
+        url: absoluteUrl("/poppins"),
         description:
-          "Unifying a 130-clinic network under a relational CMS with a phased rollout and a no-code site builder.",
-        about: "Veterinary healthcare / Enterprise CMS",
+          "A conversational finance app taken from whiteboard to high fidelity, and the team decision to stop at v1 scope before engineering spent anything.",
+        about: "iOS / Consumer Fintech",
       },
     },
   ],
 };
 
 const SeoHead = ({
-  title = "Suman Sourabh | Product Designer — AI-Native UX, Design Systems, 0-to-1",
-  description = "Product Designer with a CS/ML background — end-to-end design of 0-to-1 AI products across AdTech and veterinary healthcare, design systems, and shipping the UI in React.",
-  keywords = "product designer, ui/ux designer, product design portfolio, design systems, interaction design, AI-native design, UX research, usability testing, Figma, React",
-  canonicalUrl = SITE_URL,
-  ogImage = `${SITE_URL}/og-image.png`,
+  title = "Suman Sourabh | Product Manager — B2B SaaS & AI",
+  description = "Product Manager with a design and CS/ML background. Decision memos from B2B SaaS, agentic AI and a healthcare CMS: the call made, what was rejected, and the measured outcome.",
+  keywords = "product manager, APM, AI product manager, B2B SaaS, product strategy, prioritisation, user research, agentic AI, design systems",
+  /**
+   * A site-relative path ("/carter"), not an absolute URL. Pages used to
+   * hard-code the full domain, which is exactly what broke under two hosts:
+   * the subdomain would declare the apex as its canonical and de-index itself.
+   */
+  canonicalUrl = "/",
+  ogImage = "/og-image.png",
   includeSchemas = ["person", "caseStudies"],
   // useSeo has always supported this; the wrapper was dropping it silently, so
-  // no page could opt out of indexing.
-  noindex = false,
+  // no page could opt out of indexing. It now also inherits the deployment's
+  // own setting, so the secondary host noindexes without touching any page.
+  noindex = SITE_NOINDEX,
 }) => {
   const schemaMap = {
     person: personSchema,
@@ -108,9 +116,9 @@ const SeoHead = ({
     title,
     description,
     keywords,
-    canonicalUrl,
-    ogImage,
-    noindex,
+    canonicalUrl: absoluteUrl(canonicalUrl),
+    ogImage: absoluteUrl(ogImage),
+    noindex: noindex || SITE_NOINDEX,
     jsonLd: includeSchemas.map((key) => schemaMap[key]).filter(Boolean),
   });
 
