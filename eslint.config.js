@@ -6,6 +6,14 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
   { ignores: ['dist'] },
+  // Build tooling runs in Node, not the browser: vite.config.js reads
+  // process.env to resolve the deployment's domain, and the scripts/ folder
+  // is Node throughout. Without this they fail no-undef on `process`,
+  // `__dirname` and `require`.
+  {
+    files: ['vite.config.js', 'scripts/**/*.{js,mjs}'],
+    languageOptions: { globals: { ...globals.node } },
+  },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {

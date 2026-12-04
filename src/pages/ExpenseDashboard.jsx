@@ -296,7 +296,7 @@ export default function ExpenseDashboard() {
         title="Expense Dashboard - Financial Analytics"
         description="A live financial analytics dashboard tracking income, expenses, and net position."
         keywords="expense tracker, financial dashboard, react dashboard, analytics"
-        url="https://www.sumansourabh.com/expense"
+        url="/expense"
       />
       <Navbar />
 

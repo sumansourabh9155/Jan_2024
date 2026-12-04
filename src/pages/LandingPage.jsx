@@ -30,7 +30,7 @@ const LandingPage = () => {
       <SeoHead
         title="Suman Sourabh | Product Designer — AI-Native UX, Design Systems, 0-to-1"
         description="Product Designer with a CS/ML background. I bring AI-native UX, design systems, and end-to-end product design—research to shipped UI—to early-to-mid-stage SaaS teams."
-        canonicalUrl="https://www.sumansourabh.com/"
+        canonicalUrl="/"
       />
 
       {/* Lets a keyboard or screen-reader user jump the header, which is

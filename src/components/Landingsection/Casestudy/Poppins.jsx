@@ -219,7 +219,7 @@ const Poppins = () => {
                 title="Poppins: A Conversational Finance App — Product Design Case Study"
                 description="Designing Poppins, an iOS conversational finance assistant: market and competitor research, four user archetypes, a permission ladder where every ask is earned, five intent-matched bank asks, and mobile micro-interaction craft — plus the decision to stop."
                 keywords="product design case study, iOS app design, conversational UI, fintech UX, user research, personas, user stories, mobile interaction design, onboarding design, voice and tone, design process"
-                canonicalUrl="https://www.sumansourabh.com/poppins"
+                canonicalUrl="/poppins"
             />
             <Navbar />
             <main id="main">

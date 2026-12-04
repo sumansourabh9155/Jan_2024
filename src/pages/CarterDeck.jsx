@@ -510,7 +510,7 @@ const CarterDeck = () => {
             <SeoHead
                 title="Carter — Case Study Presentation | Suman Sourabh"
                 description="A presentation walkthrough of the Carter retail media DSP case study."
-                canonicalUrl="https://www.sumansourabh.com/carter/present"
+                canonicalUrl="/carter/present"
                 includeSchemas={[]}
                 noindex
             />

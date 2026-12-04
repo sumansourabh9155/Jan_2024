@@ -21,7 +21,7 @@ const Godiverse = () => {
                 title="GoDiverse: 1-Page Profile Builder with AI — Product Design Case Study"
                 description="How I scoped, designed, and integrated AI into a 1-page profile builder for a supplier-diversity platform — share by link, download PDF, or print, all in one flow."
                 keywords="product design case study, GoDiverse, profile builder, supplier diversity, AI integration, UX design, interaction design, product scoping"
-                url="https://www.sumansourabh.com/GoDiverse"
+                url="/GoDiverse"
             />
             <Navbar />
             <main id="main">

@@ -38,7 +38,7 @@ const AtlasEcosystem = () => {
                 title="Atlas: CMS Architecture & 0-to-1 Site Builder — Product Design Case Study"
                 description="How I owned the design for a 130-clinic veterinary network — standardizing digital infrastructure, designing a relational CMS, and a 0-to-1 no-code site builder."
                 keywords="product design case study, Atlas, veterinary, CMS design, site builder, multi-location, healthcare, design systems, information architecture, phased rollout"
-                url="https://www.sumansourabh.com/atlas"
+                url="/atlas"
             />
             <Navbar />
             <main id="main">

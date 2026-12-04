@@ -183,7 +183,7 @@ const Resume = () => {
         keywords="resume, product designer, interaction designer, ui/ux designer, shyftlabs, 0-to-1 products, design systems, AI-native design, agentic UX, React, experience"
         /* profilePic is a hashed bundle path — social crawlers need an absolute
            URL, so fall back to the site-wide OG card. */
-        canonicalUrl="https://www.sumansourabh.com/resume"
+        canonicalUrl="/resume"
       />
       <Navbar />
       <main id="main">

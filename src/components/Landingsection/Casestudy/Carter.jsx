@@ -164,7 +164,7 @@ const CarterEcosystem = () => {
                 title="Carter — Platform Redesign, Design System & Commerce-Media Features — Product Design Case Study"
                 description="How I redesigned Carter's inconsistent platform, built its design system, and designed the cross-network campaign features for a unified commerce-media operating system."
                 keywords="product design case study, carter, platform redesign, DSP, retail media network, ad tech, UX design, design systems, activation funnel, interaction design"
-                url="https://www.sumansourabh.com/carter"
+                url="/carter"
             />
             <Navbar />
             <main id="main">

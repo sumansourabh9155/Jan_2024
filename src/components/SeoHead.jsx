@@ -1,8 +1,7 @@
 import { HelmetProvider } from "react-helmet-async";
 
 import useSeo from "./useSeo";
-
-const SITE_URL = "https://www.sumansourabh.com";
+import { SITE_NOINDEX, SITE_URL, absoluteUrl } from "../seo/site";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -55,7 +54,7 @@ const caseStudiesItemList = {
       item: {
         "@type": "CreativeWork",
         name: "Carter — Ad Platform Redesign & 0-to-1 DSP Launch",
-        url: `${SITE_URL}/carter`,
+        url: absoluteUrl("/carter"),
         description:
           "Fixing a broken activation funnel on a B2B retail media platform, then launching a 0-to-1 demand-side platform.",
         about: "AdTech / Retail Media",
@@ -67,7 +66,7 @@ const caseStudiesItemList = {
       item: {
         "@type": "CreativeWork",
         name: "Poppins — Conversational Finance App for iOS",
-        url: `${SITE_URL}/poppins`,
+        url: absoluteUrl("/poppins"),
         description:
           "Designing an iOS conversational finance assistant around one explainable Safe to Spend figure and a two-voice system — and the decision to stop at v1 scope.",
         about: "iOS / Consumer Fintech",
@@ -79,7 +78,7 @@ const caseStudiesItemList = {
       item: {
         "@type": "CreativeWork",
         name: "Atlas — CMS Architecture & 0-to-1 Site Builder",
-        url: `${SITE_URL}/atlas`,
+        url: absoluteUrl("/atlas"),
         description:
           "Unifying a 130-clinic network under a relational CMS with a phased rollout and a no-code site builder.",
         about: "Veterinary healthcare / Enterprise CMS",
@@ -92,12 +91,20 @@ const SeoHead = ({
   title = "Suman Sourabh | Product Designer — AI-Native UX, Design Systems, 0-to-1",
   description = "Product Designer with a CS/ML background — end-to-end design of 0-to-1 AI products across AdTech and veterinary healthcare, design systems, and shipping the UI in React.",
   keywords = "product designer, ui/ux designer, product design portfolio, design systems, interaction design, AI-native design, UX research, usability testing, Figma, React",
-  canonicalUrl = SITE_URL,
-  ogImage = `${SITE_URL}/og-image.png`,
+  /**
+   * A site-relative path ("/carter"), not an absolute URL. Pages used to
+   * hard-code the full domain, which is exactly what breaks under two
+   * hosts: this site would declare the apex as its canonical and de-index
+   * itself in favour of a page that no longer has the same content.
+   */
+  canonicalUrl = "/",
+  ogImage = "/og-image.png",
   includeSchemas = ["person", "caseStudies"],
   // useSeo has always supported this; the wrapper was dropping it silently, so
   // no page could opt out of indexing.
-  noindex = false,
+  // Inherits the deployment's own setting, so this host noindexes without
+  // any page having to opt in. See src/seo/site.js.
+  noindex = SITE_NOINDEX,
 }) => {
   const schemaMap = {
     person: personSchema,
@@ -108,9 +115,9 @@ const SeoHead = ({
     title,
     description,
     keywords,
-    canonicalUrl,
-    ogImage,
-    noindex,
+    canonicalUrl: absoluteUrl(canonicalUrl),
+    ogImage: absoluteUrl(ogImage),
+    noindex: noindex || SITE_NOINDEX,
     jsonLd: includeSchemas.map((key) => schemaMap[key]).filter(Boolean),
   });
 
