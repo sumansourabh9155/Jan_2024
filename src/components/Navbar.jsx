@@ -20,7 +20,7 @@ const LINKS = [
   { label: "About", to: "/resume" },
 ];
 
-const RESUME_PDF = "/Suman_Sourabh_Product_Designer_Resume.pdf";
+const RESUME_PDF = "/Suman_Sourabh_PM_Resume.pdf";
 const EMAIL = "mailto:sumansourabh9155@gmail.com";
 
 /**

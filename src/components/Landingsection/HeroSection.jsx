@@ -87,7 +87,7 @@ const HeroSection = () => {
             <Button href="#work">See the work ↓</Button>
             <Button
               variant="secondary"
-              href="/Suman_Sourabh_Product_Designer_Resume.pdf"
+              href="/Suman_Sourabh_PM_Resume.pdf"
               download
             >
               Résumé (PDF)

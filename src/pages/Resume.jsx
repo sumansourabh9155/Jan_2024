@@ -18,12 +18,12 @@ import portrait from "../assets/Img/suman.jpg";
  * photograph, but the repo file is the original rather than a re-encode of a
  * Figma render at 2×.
  */
-const RESUME_PDF = "/Suman_Sourabh_Product_Designer_Resume.pdf";
+const RESUME_PDF = "/Suman_Sourabh_PM_Resume.pdf";
 const LINKEDIN = "https://www.linkedin.com/in/sumansourabh9155/";
 
 const FACTS = [
-  { k: "Experience", v: "2.5 years · B2B SaaS, AI, healthcare CMS" },
-  { k: "Education", v: "B.Tech CSE, Machine Learning · LPU, 2024" },
+  { k: "Experience", v: "2.5 years · retail media, healthcare, recruiting, fintech" },
+  { k: "Education", v: "B.Tech CSE, Machine Learning · LPU, 2020–2024" },
   { k: "Looking for", v: "PM · APM · AI PM" },
   { k: "Work style", v: "Remote, hybrid or relocation · US/EU overlap fine" },
   { k: "Notice", v: "30 days" },
@@ -57,11 +57,13 @@ const ROLES = [
   {
     company: "Shyftlabs",
     when: "Jan 2024 – Present · Noida",
-    title: "Product Designer · retail media & platforms",
+    title: "Product Designer · product definition for Carter and Atlas",
     points: [
-      "Carter: made the case to pause features and fix activation; rebuilt the launch flow (−8% draft abandonment).",
-      "Carter: designed an agentic AI campaign assistant on the Claude API, human review on every section (1.5 h → 30 min).",
-      "Atlas: standardised 130 clinic sites to 6 templates on a relational CMS (+16% bookings, +41% organic).",
+      "Carter: made the case to fix activation before a deal-driven feature and won two sprints; the guided flow lifted campaign launch rate 61% → 81% and cut setup time 42% (7.1 → 4.1 min). Carter grew from 1 to 4 clients over this work.",
+      "Carter: scoped an agentic AI campaign assistant on the Claude API — drafts from a brief, CSV or Salesforce, flags every input deduced, confirmed or needs-you, and spec-checks each network. Launch went 1.5 h → 30 min.",
+      "Atlas: sole designer with 2 PMs; took a 130-site clinic estate 0-to-1 onto a relational CMS and no-code builder. +16% bookings, +41% organic, +74% pages indexed; 100+ clinics live and another network won.",
+      "Simfluent: defined the feature map and priority list with the Senior VP and an 8–10 person recruiting team, for a platform tracking 150–200 people in motion — aging alerts on stalled candidates, AI drafting behind a human-approval gate.",
+      "Poppins: ranked 4 segments, owned feature mapping and built 3 working prototypes in ~3 months around one Safe to Spend number — then the team stopped at v1 before any engineering spend.",
       "Company-wide design system used by 5 products (+30% shipping velocity).",
     ],
   },
@@ -100,27 +102,30 @@ const ROLES = [
 const SKILLS = [
   {
     k: "Product",
-    v: "Problem framing · prioritisation · PRDs & acceptance criteria · user research · funnel analysis · stakeholder alignment",
+    v: "Problem definition · PRDs · RICE prioritisation · roadmapping · build-vs-buy · success metrics · funnel analytics (SQL) · user interviews",
   },
   {
     k: "AI",
-    v: "Agentic & conversational UX · human-in-the-loop patterns · prompt design · Claude API",
+    v: "Agentic & conversational design · human-AI patterns: clarification, confirmation, recovery, approval gates · Claude API",
+  },
+  {
+    k: "Engineering",
+    v: "React · Tailwind · Python & SQL · REST APIs · ships with Claude Code, Cursor and Lovable",
   },
   {
     k: "Design",
-    v: "Design systems & tokens · interaction design · prototyping · usability testing · WCAG 2.1 AA",
+    v: "Interaction design · information architecture · design systems · prototyping · WCAG 2.1 AA",
   },
-  { k: "Technical", v: "SQL · Python · React · Tailwind · REST APIs · Storybook" },
 ];
 
-const TOOLS = ["Figma", "Claude", "Cursor", "Lovable", "Jira", "Linear", "Miro", "Storybook"];
+const TOOLS = ["Figma", "Claude Code", "Cursor", "Lovable", "Jira", "Linear", "Miro", "Hotjar"];
 
 // The résumé download is the highest-intent action on the site. Guarded so it
 // is a no-op in dev, where GA never loads.
 const trackDownload = () => {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
     window.gtag("event", "resume_download", {
-      file_name: "Suman_Sourabh_Product_Designer_Resume.pdf",
+      file_name: "Suman_Sourabh_PM_Resume.pdf",
     });
   }
 };

@@ -58,7 +58,7 @@ const META = [
     v: "Product Designer with design ownership: research, PRDs, IA, interaction, design system, QA",
   },
   { k: "Team", v: "1 of 2 designers · 12-person core team · 80+ person org" },
-  { k: "Timeline", v: "12 months · 2 phases" },
+  { k: "Timeline", v: "12 months · 3 phases" },
   { k: "Stack", v: "Desktop web · 12 DSP integrations · Claude API" },
 ];
 
@@ -111,7 +111,7 @@ const Carter = () => {
 
         <Results
           items={RESULTS}
-          definitions="Definitions · Launch rate: campaigns launched ÷ campaigns started. Setup: average time from opening the builder to submitting. Draft abandonment: campaigns left in draft and never launched. Shipping velocity: design-to-production time for new screens once the system existed. Each measured over its phase window, internal data."
+          definitions="Definitions · Launch rate: campaigns launched ÷ campaigns started. Setup: average time from opening the builder to submitting. AI-assisted launch: time from handing the assistant a brief to a campaign submitted for approval, with a person reviewing every section — the 1.5 h → 30 min figure. Draft abandonment: campaigns left in draft and never launched. Shipping velocity: design-to-production time for new screens once the system existed. Each measured over its phase window, internal data."
         />
 
         <InThirtySeconds rows={SUMMARY} />
@@ -178,7 +178,7 @@ const Carter = () => {
               the campaigns already being started and never finished.
             </Body>
             <Quote who="VP of Sales, pushing back">
-              “We need feature X for the Kroger deal.”
+              “We need feature X for a large grocery deal.”
             </Quote>
             <Body>
               I walked leadership through what the interviews, recordings and funnel query
